@@ -102,6 +102,31 @@ void find_first_last_occurrence() {
     (void)occurrences;
 }
 
+void longest_happy_prefix_kmp() {
+    std::string s = "level";
+    std::vector<int> pi(s.size(), 0);
+    for (std::size_t i = 1; i < s.size(); ++i) {
+        int j = pi[i - 1];
+        while (j > 0 && s[i] != s[static_cast<std::size_t>(j)]) j = pi[static_cast<std::size_t>(j - 1)];
+        if (s[i] == s[static_cast<std::size_t>(j)]) ++j;
+        pi[i] = j;
+    }
+    std::string happy = s.empty() ? "" : s.substr(0, static_cast<std::size_t>(pi.back()));
+    (void)happy;
+}
+
+void compute_hofstadter_conway() {
+    const int n = 64;
+    std::vector<int> a(n + 1, 0);
+    a[1] = a[2] = 1;
+    for (int k = 3; k <= n; ++k) {
+        a[static_cast<std::size_t>(k)] = a[static_cast<std::size_t>(a[static_cast<std::size_t>(k - 1)])] + a[static_cast<std::size_t>(k - a[static_cast<std::size_t>(k - 1)])];
+    }
+    int peak = 0;
+    for (int v : a) if (v > peak) peak = v;
+    (void)peak;
+}
+
 extern "C" int cobalt_ripple();
 extern "C" void silver_vale();
 extern "C" void cedar_cove();
@@ -115,6 +140,8 @@ int main() {
     rot13_transform_text();
     normalize_unix_path();
     find_first_last_occurrence();
+    longest_happy_prefix_kmp();
+    compute_hofstadter_conway();
     silver_vale();
     cedar_cove();
     return cobalt_ripple();
