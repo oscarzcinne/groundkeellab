@@ -1,148 +1,27 @@
-#include <string>
-#include <vector>
-
-void vector_reverse() {
-    std::vector<int> values;
-    values.push_back(1);
-    values.push_back(2);
-    values.push_back(3);
-    std::vector<int> rev;
-    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
-    (void)rev;
-}
-
-void text_length() {
-    std::string text = "cascade";
-    std::size_t n = text.size();
-    (void)n;
-}
-
-void leading_zeros() {
-    unsigned int n = 0b000101u;
-    int zeros = 0;
-    while ((n & 1u) == 0u) { zeros += 1; n >>= 1; }
-    (void)zeros;
-}
-
-void is_palindrome() {
-    std::string text = "level";
-    bool palindrome = true;
-    for (std::size_t i = 0; i < text.size() / 2; ++i) {
-        if (text[i] != text[text.size() - 1 - i]) { palindrome = false; break; }
-    }
-    (void)palindrome;
-}
-
-void validate_sudoku_rows_columns() {
-    std::vector<std::string> board = {"5346", "6721", "2134", "3412"};
-    int conflicts = 0;
-    for (int i = 0; i < 4; ++i) {
-        int row_mask = 0, col_mask = 0;
-        for (int j = 0; j < 4; ++j) {
-            int rb = 1 << (board[i][j] - '0');
-            int cb = 1 << (board[j][i] - '0');
-            if (row_mask & rb) conflicts++;
-            if (col_mask & cb) conflicts++;
-            row_mask |= rb;
-            col_mask |= cb;
-        }
-    }
-    int result = conflicts;
-    (void)result;
-}
-
-void rot13_transform_text() {
-    std::string text = "Hello, ROT13 World";
-    for (char& c : text) {
-        char base = 0;
-        if (c >= 'a' && c <= 'z') base = 'a';
-        else if (c >= 'A' && c <= 'Z') base = 'A';
-        if (base != 0) c = static_cast<char>(base + (c - base + 13) % 26);
-    }
-    std::size_t letters = 0;
-    for (char c : text) if ((c | 32) >= 'a' && (c | 32) <= 'z') ++letters;
-    (void)letters;
-}
-
-void normalize_unix_path() {
-    std::string path = "/a/./b/../../c/d//e/../";
-    std::vector<std::string> stack;
-    std::size_t i = 0;
-    while (i < path.size()) {
-        while (i < path.size() && path[i] == '/') ++i;
-        std::size_t j = i;
-        while (j < path.size() && path[j] != '/') ++j;
-        std::string part = path.substr(i, j - i);
-        if (part == "..") { if (!stack.empty()) stack.pop_back(); }
-        else if (!part.empty() && part != ".") stack.push_back(part);
-        i = j;
-    }
-    std::string normalized = "/";
-    for (std::size_t k = 0; k < stack.size(); ++k) normalized += (k ? "/" : "") + stack[k];
-    (void)normalized;
-}
-
-void find_first_last_occurrence() {
-    int nums[12] = {1, 2, 4, 4, 4, 4, 6, 7, 7, 9, 9, 9};
-    int target = 4;
-    int first = -1, last = -1;
-    int lo = 0, hi = 11;
-    while (lo <= hi) {
-        int mid = (lo + hi) / 2;
-        if (nums[mid] >= target) { if (nums[mid] == target) first = mid; hi = mid - 1; }
-        else lo = mid + 1;
-    }
-    lo = 0; hi = 11;
-    while (lo <= hi) {
-        int mid = (lo + hi) / 2;
-        if (nums[mid] <= target) { if (nums[mid] == target) last = mid; lo = mid + 1; }
-        else hi = mid - 1;
-    }
-    int occurrences = first < 0 ? 0 : last - first + 1;
-    (void)occurrences;
-}
-
-void longest_happy_prefix_kmp() {
-    std::string s = "level";
-    std::vector<int> pi(s.size(), 0);
-    for (std::size_t i = 1; i < s.size(); ++i) {
-        int j = pi[i - 1];
-        while (j > 0 && s[i] != s[static_cast<std::size_t>(j)]) j = pi[static_cast<std::size_t>(j - 1)];
-        if (s[i] == s[static_cast<std::size_t>(j)]) ++j;
-        pi[i] = j;
-    }
-    std::string happy = s.empty() ? "" : s.substr(0, static_cast<std::size_t>(pi.back()));
-    (void)happy;
-}
-
-void compute_hofstadter_conway() {
-    const int n = 64;
-    std::vector<int> a(n + 1, 0);
-    a[1] = a[2] = 1;
-    for (int k = 3; k <= n; ++k) {
-        a[static_cast<std::size_t>(k)] = a[static_cast<std::size_t>(a[static_cast<std::size_t>(k - 1)])] + a[static_cast<std::size_t>(k - a[static_cast<std::size_t>(k - 1)])];
-    }
-    int peak = 0;
-    for (int v : a) if (v > peak) peak = v;
-    (void)peak;
-}
+#include "still_crescent_ops.h"
 
 extern "C" int cobalt_ripple();
-extern "C" void silver_vale();
-extern "C" void cedar_cove();
+extern "C" void quiet_prism();
+extern "C" void placid_summit();
+extern "C" void prime_boulder();
+extern "C" void prime_crescent();
 
 int main() {
-    vector_reverse();
-    text_length();
-    leading_zeros();
-    is_palindrome();
-    validate_sudoku_rows_columns();
-    rot13_transform_text();
-    normalize_unix_path();
-    find_first_last_occurrence();
-    longest_happy_prefix_kmp();
-    compute_hofstadter_conway();
-    silver_vale();
-    cedar_cove();
+    still_crescent::vector_reverse();
+    still_crescent::text_length();
+    still_crescent::leading_zeros();
+    still_crescent::is_palindrome();
+    still_crescent::validate_sudoku_rows_columns();
+    still_crescent::rot13_transform_text();
+    still_crescent::normalize_unix_path();
+    still_crescent::find_first_last_occurrence();
+    still_crescent::longest_happy_prefix_kmp();
+    still_crescent::compute_hofstadter_conway();
+    still_crescent::clamp_value_branchless();
+    still_crescent::compute_multiplicative_order();
+    quiet_prism();
+    placid_summit();
+    prime_boulder();
+    prime_crescent();
     return cobalt_ripple();
 }
