@@ -19,6 +19,8 @@ int main() {
     still_crescent::compute_hofstadter_conway();
     still_crescent::clamp_value_branchless();
     still_crescent::compute_multiplicative_order();
+    still_crescent::find_max_subarray_kadane();
+    still_crescent::count_goldbach_pairs();
     quiet_prism();
     placid_summit();
     prime_boulder();

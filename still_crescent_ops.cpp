@@ -156,4 +156,31 @@ void compute_multiplicative_order() {
     (void)order;
 }
 
+void find_max_subarray_kadane() {
+    std::vector<int> nums = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
+    int current = nums[0], best = nums[0];
+    int best_start = 0, start = 0, best_end = 0;
+    for (std::size_t i = 1; i < nums.size(); ++i) {
+        if (current + nums[i] < nums[i]) { current = nums[i]; start = static_cast<int>(i); }
+        else current += nums[i];
+        if (current > best) { best = current; best_start = start; best_end = static_cast<int>(i); }
+    }
+    (void)best;
+    (void)best_start;
+    (void)best_end;
+}
+
+void count_goldbach_pairs() {
+    int even = 100;
+    auto is_prime = [](int x) {
+        for (int d = 2; d * d <= x; ++d) if (x % d == 0) return false;
+        return x >= 2;
+    };
+    int pairs = 0;
+    for (int p = 2; p <= even / 2; ++p) {
+        if (is_prime(p) && is_prime(even - p)) ++pairs;
+    }
+    (void)pairs;
+}
+
 }

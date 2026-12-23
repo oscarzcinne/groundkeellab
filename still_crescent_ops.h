@@ -15,5 +15,7 @@ namespace still_crescent {
     void compute_hofstadter_conway();
     void clamp_value_branchless();
     void compute_multiplicative_order();
+    void find_max_subarray_kadane();
+    void count_goldbach_pairs();
 
 }
