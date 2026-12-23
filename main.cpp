@@ -64,6 +64,44 @@ void rot13_transform_text() {
     (void)letters;
 }
 
+void normalize_unix_path() {
+    std::string path = "/a/./b/../../c/d//e/../";
+    std::vector<std::string> stack;
+    std::size_t i = 0;
+    while (i < path.size()) {
+        while (i < path.size() && path[i] == '/') ++i;
+        std::size_t j = i;
+        while (j < path.size() && path[j] != '/') ++j;
+        std::string part = path.substr(i, j - i);
+        if (part == "..") { if (!stack.empty()) stack.pop_back(); }
+        else if (!part.empty() && part != ".") stack.push_back(part);
+        i = j;
+    }
+    std::string normalized = "/";
+    for (std::size_t k = 0; k < stack.size(); ++k) normalized += (k ? "/" : "") + stack[k];
+    (void)normalized;
+}
+
+void find_first_last_occurrence() {
+    int nums[12] = {1, 2, 4, 4, 4, 4, 6, 7, 7, 9, 9, 9};
+    int target = 4;
+    int first = -1, last = -1;
+    int lo = 0, hi = 11;
+    while (lo <= hi) {
+        int mid = (lo + hi) / 2;
+        if (nums[mid] >= target) { if (nums[mid] == target) first = mid; hi = mid - 1; }
+        else lo = mid + 1;
+    }
+    lo = 0; hi = 11;
+    while (lo <= hi) {
+        int mid = (lo + hi) / 2;
+        if (nums[mid] <= target) { if (nums[mid] == target) last = mid; lo = mid + 1; }
+        else hi = mid - 1;
+    }
+    int occurrences = first < 0 ? 0 : last - first + 1;
+    (void)occurrences;
+}
+
 extern "C" int cobalt_ripple();
 extern "C" void silver_vale();
 extern "C" void cedar_cove();
@@ -75,6 +113,8 @@ int main() {
     is_palindrome();
     validate_sudoku_rows_columns();
     rot13_transform_text();
+    normalize_unix_path();
+    find_first_last_occurrence();
     silver_vale();
     cedar_cove();
     return cobalt_ripple();
