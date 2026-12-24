@@ -214,4 +214,29 @@ void compute_cumulative_distribution() {
     (void)below_median_fraction;
 }
 
+void encode_manchester_bits() {
+    std::vector<int> bits = {1, 0, 1, 1, 0};
+    std::string ieee;
+    for (int bit : bits) {
+        ieee += bit ? "01" : "10";
+    }
+    int rising_edges = 0;
+    for (std::size_t i = 1; i < ieee.size(); i += 2) {
+        rising_edges += ieee[i] == '1' ? 1 : 0;
+    }
+    int result = static_cast<int>(ieee.size()) * 10 + rising_edges;
+    (void)result;
+}
+
+void compute_bsd_checksum() {
+    std::string data = "checksum sample";
+    unsigned int checksum = 0u;
+    for (char ch : data) {
+        checksum = ((checksum >> 1) | ((checksum & 1u) << 15)) & 0xFFFFu;
+        checksum = (checksum + static_cast<unsigned char>(ch)) & 0xFFFFu;
+    }
+    unsigned int result = checksum;
+    (void)result;
+}
+
 }
