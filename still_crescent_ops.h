@@ -17,5 +17,7 @@ namespace still_crescent {
     void compute_multiplicative_order();
     void find_max_subarray_kadane();
     void count_goldbach_pairs();
+    void permute_indices_bit_reversal();
+    void compute_cumulative_distribution();
 
 }

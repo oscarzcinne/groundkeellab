@@ -183,4 +183,35 @@ void count_goldbach_pairs() {
     (void)pairs;
 }
 
+void permute_indices_bit_reversal() {
+    const unsigned int count = 16u;
+    const unsigned int log_count = 4u;
+    std::vector<unsigned int> order(count, 0u);
+    for (unsigned int i = 0; i < count; ++i) {
+        unsigned int reversed = 0u;
+        for (unsigned int bit = 0; bit < log_count; ++bit) {
+            reversed |= ((i >> bit) & 1u) << (log_count - 1u - bit);
+        }
+        order[reversed] = i;
+    }
+    unsigned int checksum = 0u;
+    for (unsigned int i = 0; i < count; ++i) {
+        checksum += order[i] * (i + 1u);
+    }
+    unsigned int result = checksum;
+    (void)result;
+}
+
+void compute_cumulative_distribution() {
+    std::vector<int> freq = {2, 5, 3, 7, 1};
+    std::vector<int> cumulative;
+    int running = 0;
+    for (int f : freq) {
+        running += f;
+        cumulative.push_back(running);
+    }
+    double below_median_fraction = running > 0 ? static_cast<double>(cumulative[1]) / running : 0.0;
+    (void)below_median_fraction;
+}
+
 }

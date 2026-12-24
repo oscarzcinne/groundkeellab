@@ -21,6 +21,8 @@ int main() {
     still_crescent::compute_multiplicative_order();
     still_crescent::find_max_subarray_kadane();
     still_crescent::count_goldbach_pairs();
+    still_crescent::permute_indices_bit_reversal();
+    still_crescent::compute_cumulative_distribution();
     quiet_prism();
     placid_summit();
     prime_boulder();
