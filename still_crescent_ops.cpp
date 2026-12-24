@@ -65,24 +65,6 @@ void rot13_transform_text() {
     (void)letters;
 }
 
-void normalize_unix_path() {
-    std::string path = "/a/./b/../../c/d//e/../";
-    std::vector<std::string> stack;
-    std::size_t i = 0;
-    while (i < path.size()) {
-        while (i < path.size() && path[i] == '/') ++i;
-        std::size_t j = i;
-        while (j < path.size() && path[j] != '/') ++j;
-        std::string part = path.substr(i, j - i);
-        if (part == "..") { if (!stack.empty()) stack.pop_back(); }
-        else if (!part.empty() && part != ".") stack.push_back(part);
-        i = j;
-    }
-    std::string normalized = "/";
-    for (std::size_t k = 0; k < stack.size(); ++k) normalized += (k ? "/" : "") + stack[k];
-    (void)normalized;
-}
-
 void find_first_last_occurrence() {
     int nums[12] = {1, 2, 4, 4, 4, 4, 6, 7, 7, 9, 9, 9};
     int target = 4;

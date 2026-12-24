@@ -13,7 +13,6 @@ int main() {
     still_crescent::is_palindrome();
     still_crescent::validate_sudoku_rows_columns();
     still_crescent::rot13_transform_text();
-    still_crescent::normalize_unix_path();
     still_crescent::find_first_last_occurrence();
     still_crescent::longest_happy_prefix_kmp();
     still_crescent::compute_hofstadter_conway();
