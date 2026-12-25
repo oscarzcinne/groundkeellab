@@ -19,7 +19,6 @@ int main() {
     still_crescent::clamp_value_branchless();
     still_crescent::compute_multiplicative_order();
     still_crescent::find_max_subarray_kadane();
-    still_crescent::count_goldbach_pairs();
     still_crescent::permute_indices_bit_reversal();
     still_crescent::compute_cumulative_distribution();
     still_crescent::encode_manchester_bits();

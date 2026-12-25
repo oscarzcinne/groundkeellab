@@ -152,19 +152,6 @@ void find_max_subarray_kadane() {
     (void)best_end;
 }
 
-void count_goldbach_pairs() {
-    int even = 100;
-    auto is_prime = [](int x) {
-        for (int d = 2; d * d <= x; ++d) if (x % d == 0) return false;
-        return x >= 2;
-    };
-    int pairs = 0;
-    for (int p = 2; p <= even / 2; ++p) {
-        if (is_prime(p) && is_prime(even - p)) ++pairs;
-    }
-    (void)pairs;
-}
-
 void permute_indices_bit_reversal() {
     const unsigned int count = 16u;
     const unsigned int log_count = 4u;
