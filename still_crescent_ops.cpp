@@ -197,15 +197,4 @@ void encode_manchester_bits() {
     (void)result;
 }
 
-void compute_bsd_checksum() {
-    std::string data = "checksum sample";
-    unsigned int checksum = 0u;
-    for (char ch : data) {
-        checksum = ((checksum >> 1) | ((checksum & 1u) << 15)) & 0xFFFFu;
-        checksum = (checksum + static_cast<unsigned char>(ch)) & 0xFFFFu;
-    }
-    unsigned int result = checksum;
-    (void)result;
-}
-
 }

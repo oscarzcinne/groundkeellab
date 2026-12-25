@@ -22,7 +22,6 @@ int main() {
     still_crescent::permute_indices_bit_reversal();
     still_crescent::compute_cumulative_distribution();
     still_crescent::encode_manchester_bits();
-    still_crescent::compute_bsd_checksum();
     quiet_prism();
     placid_summit();
     prime_boulder();

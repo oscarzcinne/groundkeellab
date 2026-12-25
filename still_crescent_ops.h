@@ -18,6 +18,5 @@ namespace still_crescent {
     void permute_indices_bit_reversal();
     void compute_cumulative_distribution();
     void encode_manchester_bits();
-    void compute_bsd_checksum();
 
 }
