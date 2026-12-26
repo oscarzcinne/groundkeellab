@@ -11,7 +11,6 @@ int main() {
     still_crescent::text_length();
     still_crescent::leading_zeros();
     still_crescent::is_palindrome();
-    still_crescent::validate_sudoku_rows_columns();
     still_crescent::rot13_transform_text();
     still_crescent::find_first_last_occurrence();
     still_crescent::longest_happy_prefix_kmp();
@@ -21,7 +20,6 @@ int main() {
     still_crescent::find_max_subarray_kadane();
     still_crescent::permute_indices_bit_reversal();
     still_crescent::compute_cumulative_distribution();
-    still_crescent::encode_manchester_bits();
     quiet_prism();
     placid_summit();
     prime_boulder();

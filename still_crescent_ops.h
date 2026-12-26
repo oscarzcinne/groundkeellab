@@ -7,7 +7,6 @@ namespace still_crescent {
     void text_length();
     void leading_zeros();
     void is_palindrome();
-    void validate_sudoku_rows_columns();
     void rot13_transform_text();
     void find_first_last_occurrence();
     void longest_happy_prefix_kmp();
@@ -17,6 +16,5 @@ namespace still_crescent {
     void find_max_subarray_kadane();
     void permute_indices_bit_reversal();
     void compute_cumulative_distribution();
-    void encode_manchester_bits();
 
 }

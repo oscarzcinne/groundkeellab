@@ -34,24 +34,6 @@ void is_palindrome() {
     (void)palindrome;
 }
 
-void validate_sudoku_rows_columns() {
-    std::vector<std::string> board = {"5346", "6721", "2134", "3412"};
-    int conflicts = 0;
-    for (int i = 0; i < 4; ++i) {
-        int row_mask = 0, col_mask = 0;
-        for (int j = 0; j < 4; ++j) {
-            int rb = 1 << (board[i][j] - '0');
-            int cb = 1 << (board[j][i] - '0');
-            if (row_mask & rb) conflicts++;
-            if (col_mask & cb) conflicts++;
-            row_mask |= rb;
-            col_mask |= cb;
-        }
-    }
-    int result = conflicts;
-    (void)result;
-}
-
 void rot13_transform_text() {
     std::string text = "Hello, ROT13 World";
     for (char& c : text) {
@@ -181,20 +163,6 @@ void compute_cumulative_distribution() {
     }
     double below_median_fraction = running > 0 ? static_cast<double>(cumulative[1]) / running : 0.0;
     (void)below_median_fraction;
-}
-
-void encode_manchester_bits() {
-    std::vector<int> bits = {1, 0, 1, 1, 0};
-    std::string ieee;
-    for (int bit : bits) {
-        ieee += bit ? "01" : "10";
-    }
-    int rising_edges = 0;
-    for (std::size_t i = 1; i < ieee.size(); i += 2) {
-        rising_edges += ieee[i] == '1' ? 1 : 0;
-    }
-    int result = static_cast<int>(ieee.size()) * 10 + rising_edges;
-    (void)result;
 }
 
 }
